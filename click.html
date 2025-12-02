@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notes</title>
+<link rel="stylesheet" href="click.css">
+</head>
+
+<body>
+
+<section class="leftsection">
+    <header>Select your technical course</header>
+
+    <div class="main" id="courseContainer"></div>
+</section>
+
+<section class="rightsection">
+    <div class="rone">
+        <input id="searchInput" type="text" placeholder="Search here...">
+        <i class="fa fa-search" onclick="redirectToPage()"></i>
+    </div>
+</section>
+
+<!-- College Info -->
+<div class="college-box">
+    <img src="c logo.jpeg" class="college-logo">
+    <p><a href="https://bcet.co.in/">College Website</a></p>
+
+    <ul class="college-links">
+        <li><i class="fab fa-instagram"></i><a href="https://www.instagram.com/bcet_official/" target="_blank">Instagram</a></li>
+        <li><i class="fab fa-linkedin"></i><a href="https://www.linkedin.com/school/bangalore-college-of-engineering-and-technology/" target="_blank">LinkedIn</a></li>
+    </ul>
+</div>
+
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+<script>
+/* ⭐ Course data – edit only here */
+const courses = [
+    { name: "C PROGRAMMING", set1: "notes1.html", set2: "notes1.html" },
+    { name: "PYTHON", set1: "notes2.html", set2: "notes2.html" },
+    { name: "JAVA", set1: "notes3.html", set2: "notes3.html" },
+    { name: "DSA", set1: "notes4.html", set2: "notes4.html" },
+    { name: "C++", set1: "notes5.html", set2: "notes5.html" }
+];
+
+/* ⭐ Template generator — creates each box */
+function createCard(course) {
+    return `
+        <div class="outer-box">
+            <div class="flip-box" onclick="this.classList.toggle('flip-active')">
+                <div class="flip-box-inner">
+                    <div class="flip-box-front"><p>${course.name}</p></div>
+
+                    <div class="flip-box-back">
+                        <h2>Choose Your Sets</h2>
+                        <a href="${course.set1}">Set 1and Set 2</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>Aptitude and Coding questions</h2>
+                <p>Download set 1 and set 2 questions of ${course.name}...</p>
+            </div>
+        </div>
+    `;
+}
+
+/* ⭐ Insert all courses automatically */
+document.getElementById("courseContainer").innerHTML =
+    courses.map(createCard).join("");
+
+
+/* ⭐ Search Redirect Function */
+function redirectToPage() {
+    const input = document.getElementById("searchInput").value.trim().toLowerCase();
+    
+    const routes = {
+        "cse": "sem.html",
+        "ise": "ise.html",
+        "eee": "eee.html",
+        "ece": "ece.html",
+        "mech": "mech.html",
+        "civil": "civil.html"
+    };
+
+    if (routes[input]) {
+        window.location.href = routes[input];
+    } else {
+        alert("No page found. Try again.");
+    }
+}
+</script>
+
+</body>
+</html>
